@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WARM-T · Whole Arm Teleoperation Framework — Interactive Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== TOP HUD ==================== -->
+  <header class="top-hud">
+    <div class="hud-brand" id="brandHome" title="Back to Title Slide">
+      <span class="brand-pill">WARM-T</span>
+      <span class="hud-subtitle">University of Cambridge · Robotics Learning Workshop</span>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Presentation Chapters">
+      <button class="chapter-btn active" data-chapter="intro" data-slide="0">Title</button>
+      <button class="chapter-btn" data-chapter="motivation" data-slide="1">1. Motivation</button>
+      <button class="chapter-btn" data-chapter="method" data-slide="4">2. VMC Method</button>
+      <button class="chapter-btn" data-chapter="properties" data-slide="5">3. Properties</button>
+      <button class="chapter-btn" data-chapter="learning" data-slide="7">4. Policy Learning</button>
+      <button class="chapter-btn" data-chapter="demo" data-slide="9">Live Demo</button>
+    </nav>
+
+    <div class="hud-actions">
+      <button class="timer-pill" id="timerPill" title="Click to pause/resume · Double-click to reset">
+        <span class="timer-dot"></span>
+        <span id="timerText">00:00</span>
+      </button>
+      <button class="icon-btn" id="notesBtn" title="Toggle Speaker Notes (N)">Notes</button>
+      <button class="icon-btn" id="overviewBtn" title="Slide Overview Grid (O)">Grid</button>
+      <button class="icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)">Fullscreen</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ==================== SLIDE DECK ==================== -->
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: HERO ==================== -->
+    <section class="slide active" data-chapter="intro">
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+      <div class="slide-inner" style="justify-content:center;">
+        <div class="hero-content">
+          <div class="cambridge-header">
+            <img src="assets/img/cambridge-logo.png" alt="University of Cambridge" class="cambridge-logo" />
+            <span class="venue-tag">arXiv:2612.03667 · IEEE RA-L Submission</span>
+          </div>
+
+          <h1 class="hero-title">WARM-T</h1>
+          <p class="hero-subtitle">
+            A Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot Learning
+          </p>
+
+          <div class="hero-authors">
+            <strong>Liyou Zhou</strong> &nbsp;·&nbsp; Omar Faris &nbsp;·&nbsp; Sebastian Pattinson &nbsp;·&nbsp; Fulvio Forni<br />
+            Department of Engineering, University of Cambridge
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <span class="val">1 kHz</span>
+              <span class="lbl">CPU Torque Loop</span>
+            </div>
+            <div class="metric-chip warm">
+              <span class="val">14 ms</span>
+              <span class="lbl">End-to-End Latency</span>
+            </div>
+            <div class="metric-chip emerald">
+              <span class="val">0 IK</span>
+              <span class="lbl">Pure Virtual Springs</span>
+            </div>
+            <div class="metric-chip">
+              <span class="val">3 Robots</span>
+              <span class="lbl">Single Heuristic</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="startTalkBtn">Start Presentation →</button>
+            <button class="btn-secondary" id="watchDemoHeroBtn">▶ Watch Live Demo Reel</button>
+            <a class="btn-secondary" href="https://arxiv.org/abs/2612.03667" target="_blank" rel="noopener">arXiv Paper ↗</a>
+            <a class="btn-secondary" href="https://github.com/cam-cambridge/warm_t_ros2" target="_blank" rel="noopener">ROS 2 Code ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-hint">Move cursor to interact with virtual springs · Press → or Space to advance</div>
+    </section>
+
+    <!-- ==================== SLIDE 2: HUMANS VS END-EFFECTOR ROBOTS ==================== -->
+    <section class="slide" data-chapter="motivation">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">1. Motivation · The Whole-Arm Gap</div>
+            <h2 class="slide-title">Humans Use Their <span class="accent-warm">Arm &amp; Elbow</span> All the Time — Robots Only Focus on the <span class="accent-cyan">End-Effector</span></h2>
+          </div>
+          <span class="slide-badge">Everyday Human Dexterity vs. Gripper-Only Robotics</span>
+        </div>
+
+        <div class="human-vs-robot-grid">
+          <!-- Left: 6 Human Everyday Whole-Arm Examples -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>How Humans Actually Carry &amp; Manipulate</span>
+              <span class="tag-pill emerald">Whole Arm Active</span>
+            </div>
+            <div class="human-mosaic">
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-elbow-door.png" alt="Opening door with elbow" />
+                <div class="mosaic-cap"><span>Elbow Door Open</span><span class="tag-pill amber">Elbow</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-ball.png" alt="Tucking ball under arm" />
+                <div class="mosaic-cap"><span>Arm-Tuck Carry</span><span class="tag-pill amber">Forearm</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-box.png" alt="Cradling bulky box" />
+                <div class="mosaic-cap"><span>Whole-Arm Cradle</span><span class="tag-pill amber">Upper Arm</span></div>
+              </div>
+              <div class="mosaic-tile contain" data-lightbox-img="self">
+                <img src="assets/img/human-bags.png" alt="Carrying multiple bags with arms" />
+                <div class="mosaic-cap"><span>Multi-Object Carry</span><span class="tag-pill amber">Both Arms</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-armband.png" alt="Accessing arm-mounted gear" />
+                <div class="mosaic-cap"><span>Arm-as-Support</span><span class="tag-pill amber">Bicep</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-pipboy.png" alt="Forearm-hand interaction" />
+                <div class="mosaic-cap"><span>Forearm Coord.</span><span class="tag-pill amber">Wrist/Arm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Robots Today Only Focus on the End-Effector -->
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>Yet Robots Only Focus on the Gripper</span>
+              <span class="tag-pill rose">End-Effector Only</span>
+            </div>
+
+            <div class="video-card" style="flex:1;min-height:170px;">
+              <div class="video-wrap">
+                <video src="assets/video/aloha-fleet.mp4" muted loop playsinline data-autoplay-slide="1"></video>
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill amber">Joint-to-Joint</span> ALOHA Fleet</span>
+                  <button class="mini-btn" data-lightbox-video="assets/video/aloha-fleet.mp4">Expand</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-list" style="gap:8px;">
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 1</span>
+                <strong>Wasted Contact Surface:</strong> Treating the arm as a mere stalk for the gripper ignores the elbow, forearm, and upper arm for carrying, bracing, and nudging.
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 2</span>
+                <strong>Awkward Elbow Control:</strong> Leader-follower rigs require bespoke hardware per robot—and steering the elbow needs a second hand.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: FRIDGE DOOR STORAGE VS DEEP SHELVES ==================== -->
+    <section class="slide" data-chapter="motivation">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">1. Motivation · The Null-Space Problem</div>
+            <h2 class="slide-title">Existing Robots <span class="accent-warm">Love Fridge Door Storage</span> — Because They Can't Reach <span class="accent-cyan">Deep Into Shelves</span></h2>
+          </div>
+          <span class="slide-badge">Click Table I rows to compare paradigms</span>
+        </div>
+
+        <div class="fridge-layout">
+          <!-- Left: Fridge Door Evidence Wall -->
+          <div class="fridge-evidence-col">
+            <div class="video-card fridge-top-video">
+              <div class="video-wrap">
+                <video src="assets/video/gello-fridge.mp4" muted loop playsinline data-autoplay-slide="2"></video>
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill amber">Fridge Door Only</span> GELLO Teleop — Shallow Door Rack</span>
+                  <button class="mini-btn" data-lightbox-video="assets/video/gello-fridge.mp4">Expand</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="fridge-bottom-pair">
+              <div class="fridge-photo-card" data-lightbox-img="self">
+                <img src="assets/img/fridge-robot03.png" alt="Humanoid picking from fridge door" />
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill amber">Door Rack</span> Humanoid 03</span>
+                </div>
+              </div>
+              <div class="fridge-photo-card" data-lightbox-img="self">
+                <img src="assets/img/fridge-figure02.png" alt="Figure 02 using fridge door storage" />
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill amber">Door Rack</span> Figure 02</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Deep Shelf IK Failure + Interactive Table I -->
+          <div class="shelf-reality-col">
+            <div class="video-card shelf-video-box">
+              <div class="video-wrap">
+                <video src="assets/video/ik-cupboard.mp4" muted loop playsinline data-autoplay-slide="2"></video>
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill rose">Deep Shelf Failure</span> End-Effector IK → Elbow Collides!</span>
+                  <button class="mini-btn" data-lightbox-video="assets/video/ik-cupboard.mp4">Expand</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card matrix-card" style="padding:12px 14px;flex:1.15;">
+              <div>
+                <div class="card-title" style="margin-bottom:4px;font-size:13.5px;">
+                  <span>Why WARM-T Solves Both (Table I)</span>
+                  <span class="tag-pill cyan">Click any row</span>
+                </div>
+
+                <table class="compare-table" id="compareTable" style="font-size:12px;border-spacing:0 5px;">
+                  <thead>
+                    <tr>
+                      <th>Approach</th>
+                      <th>Null-Space</th>
+                      <th>Agnostic</th>
+                      <th>Compliant</th>
+                      <th>No IK</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row="joint">
+                      <td>Joint-to-Joint</td>
+                      <td class="check-part">2 Hands</td>
+                      <td class="check-no">✕</td>
+                      <td class="check-no">✕</td>
+                      <td class="check-yes">✓</td>
+                    </tr>
+                    <tr data-row="ee-ik">
+                      <td>End-Effector IK</td>
+                      <td class="check-no">✕</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-no">✕</td>
+                      <td class="check-no">✕</td>
+                    </tr>
+                    <tr data-row="mocap-ik">
+                      <td>MoCap + IK</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-no">✕</td>
+                      <td class="check-no">✕</td>
+                    </tr>
+                    <tr class="warmt-row selected-row" data-row="warmt">
+                      <td style="color:#fff;">WARM-T (Ours)</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-yes">✓</td>
+                      <td class="check-yes">✓</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tradeoff-callout" id="matrixCallout" style="padding:9px 11px;font-size:12px;">
+                <strong>WARM-T (Ours):</strong> The only framework achieving all four properties simultaneously—natural whole-arm null-space control, embodiment-agnostic retargeting, tunable spring-damper compliance, and 14 ms / 1 kHz CPU torque control with zero IK.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: VIDEO SHOWCASE ==================== -->
+    <section class="slide" data-chapter="motivation">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">1. Motivation · In Action</div>
+            <h2 class="slide-title">Intuitive <span class="accent-cyan">Whole-Arm</span> Control Across Platforms</h2>
+          </div>
+          <span class="slide-badge">YouTube Theater · Click to Play</span>
+        </div>
+
+        <div class="cinema-layout">
+          <div class="yt-stage" id="ytStage1">
+            <div class="yt-poster" data-target="ytStage1" data-yt="pMWRZaUNglI" data-start="0">
+              <img src="https://i.ytimg.com/vi/pMWRZaUNglI/maxresdefault.jpg" alt="WARM-T Teleoperation Demo Preview" />
+              <div class="play-orb">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="yt-poster-caption">
+                <div style="font-family:var(--font-display);font-size:19px;font-weight:700;">Whole-Arm Teleoperation for Intuitive Robotic Manipulation</div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Real-world WARM-T demonstrations across Franka FR3, OpenArm 2.0, and Sciurus17</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-sidebar">
+            <div class="tab-pills">
+              <button class="tab-pill cinema-tab active" data-yt="pMWRZaUNglI" data-start="0">01 · Teleop Demo</button>
+              <button class="tab-pill cinema-tab" data-yt="SSM7DM2-s4Y" data-start="16">02 · Paper Explainer</button>
+            </div>
+
+            <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="card-title">Quick Timestamp Chapters</div>
+                <div class="chapter-list">
+                  <button class="chapter-jump" data-target="ytStage1" data-yt="pMWRZaUNglI" data-start="0">
+                    <span>Full Teleoperation Demo Reel</span>
+                    <span class="ts">0:00</span>
+                  </button>
+                  <button class="chapter-jump" data-target="ytStage1" data-yt="SSM7DM2-s4Y" data-start="16">
+                    <span>Motivation & WARM-T Overview</span>
+                    <span class="ts">0:16</span>
+                  </button>
+                  <button class="chapter-jump" data-target="ytStage1" data-yt="SSM7DM2-s4Y" data-start="68">
+                    <span>Whole-Arm Null-Space & Compliance</span>
+                    <span class="ts">1:08</span>
+                  </button>
+                  <button class="chapter-jump" data-target="ytStage1" data-yt="SSM7DM2-s4Y" data-start="138">
+                    <span>Replay & Diffusion Policy Rollout</span>
+                    <span class="ts">2:18</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tradeoff-callout" style="border-left-color:var(--accent-cyan);">
+                <strong>Key Takeaway:</strong> Operators steer the robot's elbow, forearm, and hand naturally—just by moving their own arm.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: INTERACTIVE VMC PLAYGROUND ==================== -->
+    <section class="slide" data-chapter="method">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">2. Methodology · Interactive Physics Demo</div>
+            <h2 class="slide-title">Virtual Model Control: <span class="accent-warm">Zero Inverse Kinematics</span></h2>
+          </div>
+          <span class="slide-badge">Live 60fps Simulator · Drag Elbow or Wrist!</span>
+        </div>
+
+        <div class="vmc-grid">
+          <!-- Left: Live Interactive VMC Canvas -->
+          <div class="card sim-card">
+            <div class="sim-canvas-wrap">
+              <canvas id="vmcCanvas"></canvas>
+              <div class="sim-hud-overlay">
+                <div class="sim-legend">
+                  <span class="legend-item"><span class="dot warm"></span>Human Pose</span>
+                  <span class="legend-item"><span class="dot cyan"></span>Robot Arm</span>
+                  <span class="legend-item"><span class="dot emerald"></span>Virtual Springs</span>
+                </div>
+                <div class="sim-readout" id="vmcHudReadout">
+                  k = <strong>120 N/m</strong><br/>Loop: 1,000 Hz · Latency: 14 ms
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="slider-group">
+                <label for="vmcStiffness">Spring Stiffness k</label>
+                <input type="range" id="vmcStiffness" min="15" max="400" value="120" step="5" />
+                <span class="slider-val" id="vmcStiffnessVal">120 N/m</span>
+              </div>
+              <div class="preset-btns">
+                <button class="preset-btn" data-preset="elbow-up">Elbow Up</button>
+                <button class="preset-btn" data-preset="elbow-down">Elbow Down</button>
+                <button class="preset-btn" data-preset="shelf">Shelf Reach</button>
+                <button class="preset-btn poke" data-preset="poke">⚡ Poke Robot</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Equations, 3-Step Pipeline & Zoomable Diagrams -->
+          <div class="method-right">
+            <div class="equation-box">
+              <div>
+                <div style="font-size:10px;color:var(--accent-cyan);text-transform:uppercase;margin-bottom:2px;">Direct Torque Mapping (No IK)</div>
+                <div class="eq-main">τ = Σ<sub>z</sub> J<sub>z</sub><sup>T</sup>(q) · (F<sub>z,s</sub> + F<sub>z,d</sub>)</div>
+              </div>
+              <div style="text-align:right;font-size:11px;color:var(--text-secondary);">
+                F<sub>z,s</sub> = F̄ tanh(k‖z‖/F̄) ẑ<br/>
+                F<sub>z,d</sub> = c ż · <span style="color:var(--accent-emerald);">Passive &amp; Stable</span>
+              </div>
+            </div>
+
+            <div class="step-list">
+              <div class="step-item">
+                <span class="step-num">01</span><strong>Pose Capture &amp; Alignment:</strong> OptiTrack (120 Hz) or webcam FreeMoCap (7.5 Hz) → MediaPipe → 7-DoF Herbert transform (origin, z-axis, arm-length scaling).
+              </div>
+              <div class="step-item">
+                <span class="step-num">02</span><strong>Distributed Tether Points:</strong> Sample N equally spaced points from base to wrist (+2 wrist orientation points) along both human and robot arms.
+              </div>
+              <div class="step-item">
+                <span class="step-num">03</span><strong>Virtual Springs &amp; Dampers:</strong> Saturating springs + dampers pull each tether pair; single matrix multiply maps forces to 1 kHz joint torques (14 ms latency).
+              </div>
+            </div>
+
+            <div class="card diagram-switcher" style="padding:10px;">
+              <div class="tab-pills">
+                <button class="tab-pill diagram-tab active" data-src="assets/img/vmc-architecture.png" data-alt="WARM-T System Architecture">System Architecture</button>
+                <button class="tab-pill diagram-tab" data-src="assets/img/vmc-heuristic.png" data-alt="Tether Point Heuristic">Tether Heuristic (a/b)</button>
+              </div>
+              <div class="diagram-preview" data-lightbox-img="self">
+                <img id="methodDiagramImg" src="assets/img/vmc-architecture.png" alt="WARM-T System Architecture" />
+                <span class="zoom-badge">Click to zoom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: PROPERTIES 1 & 2 ==================== -->
+    <section class="slide" data-chapter="properties">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">3. Key Properties · 1 &amp; 2</div>
+            <h2 class="slide-title">Whole-Arm <span class="accent-cyan">Dexterity</span> &amp; <span class="accent-warm">Embodiment Agnosticism</span></h2>
+          </div>
+          <span class="slide-badge">Single ROS 2 Heuristic → 3 Robot Platforms</span>
+        </div>
+
+        <div class="props12-grid">
+          <!-- Left: Interactive Robot Platform Switcher -->
+          <div class="card platform-card">
+            <div class="tab-pills">
+              <button class="tab-pill platform-tab active" data-platform="fr3">Franka FR3</button>
+              <button class="tab-pill platform-tab" data-platform="openarm">OpenArm 2.0</button>
+              <button class="tab-pill platform-tab" data-platform="sciurus17">Sciurus17</button>
+            </div>
+
+            <div class="platform-stage">
+              <img id="platformImg" src="assets/img/robot-fr3.png" alt="Robot Platform" />
+              <span class="replay-badge" id="platformBadge" style="border-color:var(--accent-cyan);">Torque-Sensed 7-DoF</span>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:6px;" id="platformName">Franka Research 3 (FR3)</div>
+              <div class="specs-grid">
+                <div class="spec-box"><span class="k">Kinematics</span><span class="v" id="specDof">7-DoF</span></div>
+                <div class="spec-box"><span class="k">Payload</span><span class="v" id="specPayload">3.0 kg</span></div>
+                <div class="spec-box"><span class="k">Stiffness k</span><span class="v" id="specK">40–500 N/m</span></div>
+                <div class="spec-box"><span class="k">Damping c</span><span class="v" id="specC">5.0 N·s/m</span></div>
+                <div class="spec-box"><span class="k">Tethers N</span><span class="v" id="specN">10 points</span></div>
+                <div class="spec-box"><span class="k">Torque Est.</span><span class="v" id="specSense" style="font-size:11.5px;">Joint Sensors</span></div>
+              </div>
+              <p style="font-size:12px;color:var(--text-secondary);margin-top:8px;line-height:1.45;" id="platformNote"></p>
+            </div>
+          </div>
+
+          <!-- Right: 4 Whole-Arm Task Tiles + Load Optimization Bar -->
+          <div class="tasks-col">
+            <div class="task-grid">
+              <div class="task-tile" data-lightbox-img="self">
+                <img src="assets/img/task-cupboard.png" alt="Deep Cupboard Reach" />
+                <div class="task-label">
+                  <span>Deep Cupboard Reach</span>
+                  <span class="tag-pill cyan">FR3</span>
+                </div>
+              </div>
+              <div class="task-tile" data-lightbox-img="self">
+                <img src="assets/img/task-box-elbow.png" alt="Elbow Box Holding" />
+                <div class="task-label">
+                  <span>Elbow Box Holding</span>
+                  <span class="tag-pill cyan">FR3</span>
+                </div>
+              </div>
+              <div class="task-tile" data-lightbox-img="self">
+                <img src="assets/img/task-elbow-hand.png" alt="Elbow-Hand Coordination" />
+                <div class="task-label">
+                  <span>Elbow–Hand Coord.</span>
+                  <span class="tag-pill emerald">OpenArm</span>
+                </div>
+              </div>
+              <div class="task-tile" data-lightbox-img="self">
+                <img src="assets/img/task-bimanual.png" alt="Bimanual Basket Lift" />
+                <div class="task-label">
+                  <span>Bimanual Basket Lift</span>
+                  <span class="tag-pill emerald">OpenArm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card effort-bar-card">
+              <div class="effort-bars">
+                <div style="font-size:12px;font-weight:600;margin-bottom:2px;">
+                  Posture-Based Load Optimization <span style="color:var(--accent-emerald);font-family:var(--font-mono);">(-2.72% Total Effort)</span>
+                </div>
+                <div class="bar-row">
+                  <span class="lbl">Elbow Up</span>
+                  <div class="bar-track"><div class="bar-fill up"></div></div>
+                  <span class="num" style="color:#fca5a5;">90.01 N·m</span>
+                </div>
+                <div class="bar-row">
+                  <span class="lbl">Elbow Down</span>
+                  <div class="bar-track"><div class="bar-fill down"></div></div>
+                  <span class="num" style="color:var(--accent-emerald);">87.56 N·m</span>
+                </div>
+              </div>
+              <button class="btn-secondary" style="font-size:12px;padding:8px 12px;" data-lightbox-img="assets/img/effort-chart.png">View Fig. 7 ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: PROPERTY 3 COMPLIANCE ==================== -->
+    <section class="slide" data-chapter="properties">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">3. Key Properties · 3</div>
+            <h2 class="slide-title"><span class="accent-emerald">Tunable Compliance</span> &amp; Contact-Rich Precision</h2>
+          </div>
+          <span class="slide-badge">0.02 mm Tolerance ManipulationNet Peg-in-Hole</span>
+        </div>
+
+        <div class="compliance-grid">
+          <!-- Left: Live Figure-of-8 Stiffness Tracking (Identical Leader Motion) -->
+          <div class="card fig8-wrap">
+            <div class="card-title">
+              <span>Figure-of-8 Tracking: Identical Leader Hand Motion</span>
+              <button class="mini-btn" data-lightbox-img="assets/img/fig8-tracking.png">Real Paper Plot ↗</button>
+            </div>
+
+            <div class="stiff-tabs">
+              <button class="stiff-btn active" data-k="all">All 3 Overlaid</button>
+              <button class="stiff-btn" data-k="10">k = 10 N/m</button>
+              <button class="stiff-btn" data-k="25">k = 25 N/m</button>
+              <button class="stiff-btn" data-k="400">k = 400 N/m</button>
+            </div>
+
+            <div class="compliance-canvas-box">
+              <canvas id="complianceCanvas"></canvas>
+            </div>
+
+            <p id="compCaption" style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">
+              <strong>Same leader hand motion in all 3 runs:</strong> lower spring stiffness causes the robot follower to lag further behind and trace a smaller, softer Figure-of-8.
+            </p>
+          </div>
+
+          <!-- Right: ManipulationNet Peg-in-Hole Photos & Benchmark Table -->
+          <div class="peg-col">
+            <div class="peg-photos">
+              <div class="peg-photo" data-lightbox-img="self">
+                <img src="assets/img/peg-setup.png" alt="FR3 Peg-in-Hole Setup" />
+                <span class="zoom-badge">FR3 Contact Setup</span>
+              </div>
+              <div class="peg-photo" data-lightbox-img="self">
+                <img src="assets/img/peg-closeup.png" alt="0.02 mm Peg Insertion Close-up" />
+                <span class="zoom-badge">0.02 mm Clearance</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:12px 16px;">
+              <div class="card-title" style="margin-bottom:6px;">
+                <span>ManipulationNet Benchmark (Table III · 10 Trials)</span>
+              </div>
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Stiffness</th>
+                    <th>Success</th>
+                    <th>Robot Jitter</th>
+                    <th>Human Jitter</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background:rgba(16,185,129,0.08);">
+                    <td class="highlight-metric">50 N/m (Low)</td>
+                    <td class="highlight-metric">80%</td>
+                    <td class="highlight-metric">0.37 ± 0.07 mm</td>
+                    <td>4.11 ± 0.89 mm</td>
+                    <td>39.7 ± 8.8 s</td>
+                  </tr>
+                  <tr>
+                    <td>400 N/m (High)</td>
+                    <td>70%</td>
+                    <td style="color:#fda4af;">1.10 ± 0.13 mm</td>
+                    <td>3.83 ± 0.77 mm</td>
+                    <td>36.4 ± 14.6 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-strip">
+              <div class="stat-mini">
+                <div class="big">3× Smoother</div>
+                <div class="desc">Virtual damper absorbs high-frequency human hand shake (0.37 mm vs 1.10 mm).</div>
+              </div>
+              <div class="stat-mini" style="background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.3);">
+                <div class="big" style="color:var(--accent-cyan);">Self-Aligning</div>
+                <div class="desc">Peg slides safely along the board into the 0.02 mm hole without dragging the base.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: DATA AMPLIFICATION & POLICY LEARNING ==================== -->
+    <section class="slide" data-chapter="learning">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">3. Key Properties · 4</div>
+            <h2 class="slide-title"><span class="accent-warm">1 Demo → Diverse Data</span> &amp; Autonomous Policy Learning</h2>
+          </div>
+          <span class="slide-badge">Zero-Shot Compliant Replay + Diffusion Policy</span>
+        </div>
+
+        <div class="policy-grid">
+          <!-- Left: Interactive Trajectory Replay Amplifier -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>1 Human MoCap Trajectory → Open-Loop Compliant Replay</span>
+            </div>
+
+            <div class="replay-stage">
+              <img id="replayMainImg" src="assets/img/replay-orig.png" alt="Compliant Replay" />
+              <span class="replay-badge" id="replayBadge">1× HUMAN MOCAP DEMO · PINK PLAYDOUGH</span>
+            </div>
+
+            <div class="replay-cards">
+              <div class="replay-thumb active" data-replay="orig">
+                <img src="assets/img/replay-orig.png" alt="Original Demo" />
+                <div class="cap">Original Demo</div>
+              </div>
+              <div class="replay-thumb" data-replay="color">
+                <img src="assets/img/replay-color.png" alt="New Color & Size" />
+                <div class="cap">New Color / Size</div>
+              </div>
+              <div class="replay-thumb" data-replay="board">
+                <img src="assets/img/replay-board.png" alt="Raised Board" />
+                <div class="cap">Raised Board</div>
+              </div>
+            </div>
+
+            <div class="slider-group" style="margin-top:auto;">
+              <label for="replaySpeed">Temporal Diversity</label>
+              <input type="range" id="replaySpeed" min="0.5" max="2.0" step="0.1" value="1.5" />
+              <span class="slider-val" id="replaySpeedVal">1.5× Speed</span>
+            </div>
+            <div id="replayCaption" style="font-size:12px;color:var(--text-secondary);">
+              Single recorded human chopping trajectory captured via MoCap. Vary speed for faster-than-human executions.
+            </div>
+          </div>
+
+          <!-- Right: Diffusion Policy Stats & Rollout Filmstrip -->
+          <div style="display:flex;flex-direction:column;gap:12px;min-height:0;">
+            <div class="big-stats-row">
+              <div class="big-stat">
+                <div class="num">175</div>
+                <div class="sub">Episodes in &lt;40 min</div>
+              </div>
+              <div class="big-stat warm">
+                <div class="num">30 fps</div>
+                <div class="sub">18 min Training Data</div>
+              </div>
+              <div class="big-stat emerald">
+                <div class="num">80%</div>
+                <div class="sub">Real-World (16 / 20)</div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:12px 16px;">
+              <div class="step-list" style="gap:7px;">
+                <div class="step-item">
+                  <span class="step-num" style="background:var(--accent-cyan-soft);color:var(--accent-cyan);">VLA</span>
+                  <strong>Standard Policy Compatibility:</strong> Diffusion Policy trained from scratch predicts <strong>60 future end-effector pose steps</strong> from RGB + proprioception, executed asynchronously via VMC.
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background:var(--accent-emerald-soft);color:var(--accent-emerald);">EVAL</span>
+                  <strong>Randomized Real-World Rollouts:</strong> Randomized gripper start &amp; tomato pose → <strong>16 / 20</strong> autonomous pick-and-place successes.
+                </div>
+              </div>
+            </div>
+
+            <div class="rollout-strip">
+              <div class="rollout-step" data-lightbox-img="self">
+                <img src="assets/img/policy-approach.png" alt="Approach" />
+                <span class="step-tag">1. Approach</span>
+              </div>
+              <div class="rollout-step" data-lightbox-img="self">
+                <img src="assets/img/policy-grasp.png" alt="Grasp and Lift" />
+                <span class="step-tag">2. Grasp &amp; Lift</span>
+              </div>
+              <div class="rollout-step" data-lightbox-img="self">
+                <img src="assets/img/policy-place.png" alt="Place in Basket" />
+                <span class="step-tag">3. Place in Basket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: POLICY VIDEO CINEMA ==================== -->
+    <section class="slide" data-chapter="learning">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">4. Autonomous Policy Rollout</div>
+            <h2 class="slide-title">Compliant Replay &amp; <span class="accent-emerald">Diffusion Policy</span> in Action</h2>
+          </div>
+          <span class="slide-badge">Paper Explainer · Starting at 2:18</span>
+        </div>
+
+        <div class="cinema-layout">
+          <div class="yt-stage" id="ytStage2">
+            <div class="yt-poster" data-target="ytStage2" data-yt="SSM7DM2-s4Y" data-start="138">
+              <img src="https://i.ytimg.com/vi/SSM7DM2-s4Y/maxresdefault.jpg" alt="WARM-T Policy Learning Video Preview" />
+              <div class="play-orb">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="yt-poster-caption">
+                <div style="font-family:var(--font-display);font-size:19px;font-weight:700;">WARM-T: Trajectory Replay &amp; Autonomous Policy Rollouts</div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Click to jump straight to 2:18 — playdough adaptation &amp; autonomous tomato pick-and-place</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-sidebar">
+            <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <div class="card-title">Why WARM-T Elevates Imitation Learning</div>
+                <div class="step-list">
+                  <div class="step-item">
+                    <span class="step-num">1</span><strong>Higher-Quality Demos:</strong> Virtual damping filters operator tremor before it ever enters the dataset.
+                  </div>
+                  <div class="step-item">
+                    <span class="step-num">2</span><strong>Force-Safe Execution:</strong> Deploying learned policies through VMC preserves smooth physical compliance during contact.
+                  </div>
+                  <div class="step-item">
+                    <span class="step-num">3</span><strong>Rapid Collection:</strong> 175 episodes collected in under 40 minutes on a standard CPU workstation.
+                  </div>
+                </div>
+              </div>
+
+              <button class="chapter-jump" data-target="ytStage2" data-yt="SSM7DM2-s4Y" data-start="138">
+                <span>▶ Play Policy Segment (2:18)</span>
+                <span class="ts">2:18</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: LIVE DEMO & Q&A ==================== -->
+    <section class="slide" data-chapter="demo">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Hands-On Demonstration · ~15 Min</div>
+            <h2 class="slide-title">Live Hardware <span class="accent-warm">Demo</span> &amp; <span class="accent-cyan">Q&amp;A</span></h2>
+          </div>
+          <img src="assets/img/cambridge-logo.png" alt="University of Cambridge" style="height:38px;" />
+        </div>
+
+        <div class="demo-grid">
+          <div class="watch-list">
+            <div class="watch-card">
+              <div class="watch-num">1</div>
+              <div>
+                <h3>Whole-Arm Null-Space Control</h3>
+                <p>Watch the robot elbow directly mirror the human operator's elbow posture—even while keeping the gripper locked at a fixed target pose.</p>
+              </div>
+            </div>
+
+            <div class="watch-card">
+              <div class="watch-num">2</div>
+              <div>
+                <h3>Tunable Physical Compliance</h3>
+                <p>Push the arm during live teleoperation: feel low-stiffness yielding (50 N/m) vs. crisp high-stiffness tracking (400 N/m) on the fly.</p>
+              </div>
+            </div>
+
+            <div class="watch-card">
+              <div class="watch-num">3</div>
+              <div>
+                <h3>Real-Time 1 kHz CPU Torque Control</h3>
+                <p>Smooth, 14 ms low-latency whole-arm tracking on a single CPU thread without inverse kinematics—plus live compliant trajectory replay.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card qr-card">
+            <div class="qr-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=4&data=https://cam-cambridge.github.io/warm-t-website/" alt="QR Code to WARM-T Project Website" width="168" height="168" style="display:block;" />
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;">Open-Source Code &amp; Paper</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Scan to explore videos, ROS 2 code &amp; arXiv preprint</div>
+            </div>
+
+            <div class="link-stack">
+              <a class="link-row" href="https://cam-cambridge.github.io/warm-t-website/" target="_blank" rel="noopener">
+                <span>Project Website</span><span>cam-cambridge.github.io ↗</span>
+              </a>
+              <a class="link-row" href="https://arxiv.org/abs/2612.03667" target="_blank" rel="noopener">
+                <span>arXiv Preprint</span><span>2612.03667 ↗</span>
+              </a>
+              <a class="link-row" href="https://github.com/cam-cambridge/warm_t_ros2" target="_blank" rel="noopener">
+                <span>GitHub (ROS 2)</span><span>warm_t_ros2 ↗</span>
+              </a>
+              <button class="btn-secondary" id="copyBibBtn" style="width:100%;justify-content:center;font-size:12.5px;">Copy BibTeX Citation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM HUD ==================== -->
+  <footer class="bottom-hud">
+    <div class="nav-controls">
+      <button class="nav-arrow" id="prevBtn" aria-label="Previous Slide">←</button>
+      <span class="slide-counter" id="slideCounter">1 / 9</span>
+      <button class="nav-arrow" id="nextBtn" aria-label="Next Slide">→</button>
+    </div>
+
+    <div class="dot-strip" id="dotStrip"></div>
+
+    <div class="kbd-hints">
+      <span><kbd>←</kbd><kbd>→</kbd> Slides</span>
+      <span><kbd>N</kbd> Notes</span>
+      <span><kbd>O</kbd> Grid</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+  </footer>
+
+  <!-- ==================== SPEAKER NOTES DRAWER ==================== -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-header">
+      <span id="notesTitle">Speaker Notes</span>
+      <button class="mini-btn" id="closeNotesBtn">Hide (N)</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- ==================== OVERVIEW MODAL ==================== -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="font-family:var(--font-display);font-size:22px;">Presentation Overview · WARM-T</h2>
+      <button class="btn-secondary" id="closeOverviewBtn">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+      <div id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script type="module" src="js/presentation.js"></script>
+</body>
+</html>
