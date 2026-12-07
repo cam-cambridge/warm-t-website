@@ -228,14 +228,10 @@ class PresentationApp {
     if (next === 4) this.vmcSim.start(); else this.vmcSim.stop();
     if (next === 6) this.compSim.start(); else this.compSim.stop();
 
-    // Lifecycle: Auto-play local MP4s on Slide 2, pause otherwise
-    document.querySelectorAll('video[data-autoplay-slide]').forEach((vid) => {
-      const targetSlide = Number(vid.dataset.autoplaySlide);
-      if (targetSlide === next) {
-        vid.play().catch(() => {});
-      } else {
-        vid.pause();
-      }
+    // Lifecycle: Pause all inline videos whenever switching slides (click video to play)
+    document.querySelectorAll('.video-wrap video').forEach((vid) => {
+      vid.pause();
+      vid.closest('.video-wrap')?.classList.remove('is-playing');
     });
   }
 
@@ -292,6 +288,22 @@ class PresentationApp {
   }
 
   _bindInteractions() {
+    // Click-to-play / pause for all inline MP4 videos
+    document.querySelectorAll('.video-wrap').forEach((wrap) => {
+      const vid = wrap.querySelector('video');
+      if (!vid) return;
+      wrap.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        if (vid.paused) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+      vid.addEventListener('play', () => wrap.classList.add('is-playing'));
+      vid.addEventListener('pause', () => wrap.classList.remove('is-playing'));
+    });
+
     // Slide 2: Matrix row selection
     const matrixCallout = document.getElementById('matrixCallout');
     document.querySelectorAll('#compareTable tbody tr').forEach((tr) => {

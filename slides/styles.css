@@ -697,6 +697,7 @@ body::before {
   min-height: 140px;
   background: #000;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .video-wrap video {
@@ -704,6 +705,38 @@ body::before {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.video-wrap::after {
+  content: '▶';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(6, 9, 17, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.video-wrap:hover::after {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: var(--accent-warm);
+}
+
+.video-wrap.is-playing::after {
+  opacity: 0;
 }
 
 .video-overlay-bar {
