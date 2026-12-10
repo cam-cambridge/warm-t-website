@@ -24,7 +24,8 @@
       <button class="chapter-btn" data-chapter="method" data-slide="4">2. VMC Method</button>
       <button class="chapter-btn" data-chapter="properties" data-slide="5">3. Properties</button>
       <button class="chapter-btn" data-chapter="learning" data-slide="7">4. Policy Learning</button>
-      <button class="chapter-btn" data-chapter="demo" data-slide="9">Live Demo</button>
+      <button class="chapter-btn" data-chapter="hardware" data-slide="9">5. Hardware</button>
+      <button class="chapter-btn" data-chapter="demo" data-slide="10">Live Demo</button>
     </nav>
 
     <div class="hud-actions">
@@ -433,46 +434,43 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: PROPERTIES 1 & 2 ==================== -->
+    <!-- ==================== SLIDE 6: POSTURE-BASED LOAD OPTIMIZATION ==================== -->
     <section class="slide" data-chapter="properties">
       <div class="slide-inner">
         <div class="slide-header">
           <div>
-            <div class="eyebrow">3. Key Properties · 1 &amp; 2</div>
-            <h2 class="slide-title">Whole-Arm <span class="accent-cyan">Dexterity</span> &amp; <span class="accent-warm">Embodiment Agnosticism</span></h2>
+            <div class="eyebrow">3. Key Properties · Whole-Arm Null-Space</div>
+            <h2 class="slide-title"><span class="accent-cyan">Posture-Based Load Optimization</span> &amp; Whole-Arm Dexterity</h2>
           </div>
-          <span class="slide-badge">Single ROS 2 Heuristic → 3 Robot Platforms</span>
+          <span class="slide-badge">FR3 Weight-Lifting Experiment · Fig. 7</span>
         </div>
 
-        <div class="props12-grid">
-          <!-- Left: Interactive Robot Platform Switcher -->
-          <div class="card platform-card">
+        <div class="posture-grid">
+          <!-- Left: Posture-Based Load Optimization Experiment (Hero Focus) -->
+          <div class="card posture-left">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>Same End-Effector Load · Different Elbow Posture</span>
+              <span class="tag-pill emerald">-2.72% Total Effort</span>
+            </div>
+
+            <div class="fig7-stage" data-lightbox-img="assets/img/effort-chart.png">
+              <img src="assets/img/effort-chart.png" alt="Posture-based force and load optimization Fig. 7" />
+              <span class="zoom-badge">Click to zoom Fig. 7</span>
+            </div>
+
             <div class="tab-pills">
-              <button class="tab-pill platform-tab active" data-platform="fr3">Franka FR3</button>
-              <button class="tab-pill platform-tab" data-platform="openarm">OpenArm 2.0</button>
-              <button class="tab-pill platform-tab" data-platform="sciurus17">Sciurus17</button>
+              <button class="tab-pill posture-tab" data-posture="up">Elbow Up · 90.01 N·m</button>
+              <button class="tab-pill posture-tab active" data-posture="down">Elbow Down · 87.56 N·m (−2.72%)</button>
             </div>
 
-            <div class="platform-stage">
-              <img id="platformImg" src="assets/img/robot-fr3.png" alt="Robot Platform" />
-              <span class="replay-badge" id="platformBadge" style="border-color:var(--accent-cyan);">Torque-Sensed 7-DoF</span>
-            </div>
+            <div class="joint-bars-grid" id="jointBarsGrid" aria-label="Per-joint average absolute effort J1 to J7"></div>
 
-            <div>
-              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:6px;" id="platformName">Franka Research 3 (FR3)</div>
-              <div class="specs-grid">
-                <div class="spec-box"><span class="k">Kinematics</span><span class="v" id="specDof">7-DoF</span></div>
-                <div class="spec-box"><span class="k">Payload</span><span class="v" id="specPayload">3.0 kg</span></div>
-                <div class="spec-box"><span class="k">Stiffness k</span><span class="v" id="specK">40–500 N/m</span></div>
-                <div class="spec-box"><span class="k">Damping c</span><span class="v" id="specC">5.0 N·s/m</span></div>
-                <div class="spec-box"><span class="k">Tethers N</span><span class="v" id="specN">10 points</span></div>
-                <div class="spec-box"><span class="k">Torque Est.</span><span class="v" id="specSense" style="font-size:11.5px;">Joint Sensors</span></div>
-              </div>
-              <p style="font-size:12px;color:var(--text-secondary);margin-top:8px;line-height:1.45;" id="platformNote"></p>
-            </div>
+            <p id="postureCaption" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+              <strong>Elbow Down (87.56 N·m):</strong> Null-space steering transfers peak torque off Joints 2 &amp; 4 onto Joint 3, reducing overall joint effort by <strong>2.72%</strong> without moving the gripper.
+            </p>
           </div>
 
-          <!-- Right: 4 Whole-Arm Task Tiles + Load Optimization Bar -->
+          <!-- Right: 4 Whole-Arm Dexterity Tasks -->
           <div class="tasks-col">
             <div class="task-grid">
               <div class="task-tile" data-lightbox-img="self">
@@ -505,23 +503,8 @@
               </div>
             </div>
 
-            <div class="card effort-bar-card">
-              <div class="effort-bars">
-                <div style="font-size:12px;font-weight:600;margin-bottom:2px;">
-                  Posture-Based Load Optimization <span style="color:var(--accent-emerald);font-family:var(--font-mono);">(-2.72% Total Effort)</span>
-                </div>
-                <div class="bar-row">
-                  <span class="lbl">Elbow Up</span>
-                  <div class="bar-track"><div class="bar-fill up"></div></div>
-                  <span class="num" style="color:#fca5a5;">90.01 N·m</span>
-                </div>
-                <div class="bar-row">
-                  <span class="lbl">Elbow Down</span>
-                  <div class="bar-track"><div class="bar-fill down"></div></div>
-                  <span class="num" style="color:var(--accent-emerald);">87.56 N·m</span>
-                </div>
-              </div>
-              <button class="btn-secondary" style="font-size:12px;padding:8px 12px;" data-lightbox-img="assets/img/effort-chart.png">View Fig. 7 ↗</button>
+            <div class="tradeoff-callout" style="border-left-color:var(--accent-cyan);font-size:12.5px;">
+              <strong>Why Null-Space Matters:</strong> Distributed virtual tethers let operators steer the elbow intuitively—optimizing joint load distribution while unlocking shelf reach, elbow carrying, and bimanual coordination.
             </div>
           </div>
         </div>
@@ -773,7 +756,94 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 9: LIVE DEMO & Q&A ==================== -->
+    <!-- ==================== SLIDE 10: 3 EMBODIMENTS & 2 MOCAP SYSTEMS ==================== -->
+    <section class="slide" data-chapter="hardware">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">5. Plug-and-Play Hardware Ecosystem</div>
+            <h2 class="slide-title">Supports <span class="accent-cyan">3 Robot Embodiments</span> &amp; <span class="accent-warm">2 MoCap Systems</span></h2>
+          </div>
+          <span class="slide-badge">1 Unified ROS 2 VMC Algorithm · Zero Retraining</span>
+        </div>
+
+        <div class="agnostic-grid">
+          <!-- Left: 3 Heterogeneous Robot Platforms -->
+          <div class="card platform-card">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>3 Robot Embodiments (Table II)</span>
+              <span class="tag-pill cyan">Same Heuristic</span>
+            </div>
+            <div class="tab-pills">
+              <button class="tab-pill platform-tab active" data-platform="fr3">Franka FR3</button>
+              <button class="tab-pill platform-tab" data-platform="openarm">OpenArm 2.0</button>
+              <button class="tab-pill platform-tab" data-platform="sciurus17">Sciurus17</button>
+            </div>
+
+            <div class="platform-stage">
+              <img id="platformImg" src="assets/img/robot-fr3.png" alt="Robot Platform" />
+              <span class="replay-badge" id="platformBadge" style="border-color:var(--accent-cyan);">Torque-Sensed 7-DoF</span>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;" id="platformName">Franka Research 3 (FR3)</div>
+              <div class="specs-grid">
+                <div class="spec-box"><span class="k">Kinematics</span><span class="v" id="specDof">7-DoF</span></div>
+                <div class="spec-box"><span class="k">Payload</span><span class="v" id="specPayload">3.0 kg</span></div>
+                <div class="spec-box"><span class="k">Stiffness k</span><span class="v" id="specK">40–500 N/m</span></div>
+                <div class="spec-box"><span class="k">Damping c</span><span class="v" id="specC">5.0 N·s/m</span></div>
+                <div class="spec-box"><span class="k">Tethers N</span><span class="v" id="specN">10 points</span></div>
+                <div class="spec-box"><span class="k">Torque Est.</span><span class="v" id="specSense" style="font-size:11.5px;">Joint Sensors</span></div>
+              </div>
+              <p style="font-size:12px;color:var(--text-secondary);margin-top:7px;line-height:1.4;" id="platformNote"></p>
+            </div>
+          </div>
+
+          <!-- Right: 2 Motion Capture Systems -->
+          <div class="mocap-col">
+            <div class="mocap-card optitrack">
+              <div class="mocap-header">
+                <div class="mocap-title">1. OptiTrack (Marker-Based IR)</div>
+                <span class="tag-pill cyan">High-Speed Precision</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">
+                Infrared optical motion capture for sub-millimeter skeletal tracking—ideal for high-speed teleoperation and 0.02 mm contact-rich insertion benchmarks.
+              </p>
+              <div class="mocap-meta-row">
+                <div class="mocap-pill-box"><span class="k">Capture Rate</span><span class="v" style="color:var(--accent-cyan);">120 Hz</span></div>
+                <div class="mocap-pill-box"><span class="k">Latency</span><span class="v">14 ms total</span></div>
+                <div class="mocap-pill-box"><span class="k">Setup</span><span class="v">IR Markers</span></div>
+              </div>
+            </div>
+
+            <div class="mocap-card freemocap">
+              <div class="mocap-header">
+                <div class="mocap-title">2. FreeMoCap (Marker-Less Webcams)</div>
+                <span class="tag-pill amber">Low-Cost · Open-Source</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">
+                Multi-webcam marker-less 3D pose estimation via MediaPipe—zero wearable suits or IR cameras required, plugging into the exact same 7-DoF Herbert transform &amp; VMC loop.
+              </p>
+              <div class="mocap-meta-row">
+                <div class="mocap-pill-box"><span class="k">Capture Rate</span><span class="v" style="color:var(--accent-warm);">7.5 Hz</span></div>
+                <div class="mocap-pill-box"><span class="k">Backbone</span><span class="v">MediaPipe</span></div>
+                <div class="mocap-pill-box"><span class="k">Setup</span><span class="v">RGB Webcams</span></div>
+              </div>
+            </div>
+
+            <div class="unified-banner">
+              <div>
+                <strong style="color:#fff;">2 MoCap Inputs × 3 Robot Platforms</strong><br/>
+                <span style="font-size:12px;color:var(--text-secondary);">All bridged by 7-DoF Herbert alignment + 1 kHz Virtual Model Control in ROS 2.</span>
+              </div>
+              <span class="tag-pill emerald">Open-Source</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: LIVE DEMO & Q&A ==================== -->
     <section class="slide" data-chapter="demo">
       <div class="slide-inner">
         <div class="slide-header">

@@ -1439,6 +1439,184 @@ body::before {
 .bar-fill.down { width: 86%; background: linear-gradient(90deg, #10b981, #00d4ff); }
 .bar-row .num { width: 72px; text-align: right; font-family: var(--font-mono); font-weight: 600; font-size: 12px; }
 
+/* Slide 6: Posture-Based Optimization Focus */
+.posture-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.posture-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.fig7-stage {
+  flex: 1.1;
+  min-height: 180px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+
+.fig7-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.joint-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 92px;
+  padding: 8px 6px 2px;
+  background: rgba(6, 9, 17, 0.55);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.j-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.j-bar-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.j-bar {
+  width: 68%;
+  border-radius: 4px 4px 0 0;
+  transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1), background 300ms ease;
+}
+
+.j-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.j-val {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
+
+/* Slide 10: 3 Embodiments + 2 MoCap Systems */
+.agnostic-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.mocap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.mocap-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mocap-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.mocap-card.optitrack {
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.mocap-card.freemocap {
+  border-left: 3px solid var(--accent-warm);
+}
+
+.mocap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mocap-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mocap-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mocap-pill-box {
+  background: rgba(6, 9, 17, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.mocap-pill-box .k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+}
+
+.mocap-pill-box .v {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.unified-banner {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), rgba(0, 212, 255, 0.14));
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
 /* ==========================================================================
    SLIDE 6: Tunable Compliance & Peg-in-Hole
    ========================================================================== */
@@ -2119,7 +2297,7 @@ body::before {
 @media (max-width: 900px) {
   .slide { overflow-y: auto; justify-content: flex-start; }
   .slide-inner { height: auto; }
-  .human-vs-robot-grid, .fridge-layout, .motivation-grid, .cinema-layout, .vmc-grid, .props12-grid, .compliance-grid, .policy-grid, .demo-grid {
+  .human-vs-robot-grid, .fridge-layout, .motivation-grid, .cinema-layout, .vmc-grid, .props12-grid, .posture-grid, .agnostic-grid, .compliance-grid, .policy-grid, .demo-grid {
     grid-template-columns: 1fr;
   }
   .hud-subtitle { display: none; }

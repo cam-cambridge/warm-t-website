@@ -32,8 +32,8 @@ const SPEAKER_NOTES = [
   },
   {
     timing: '~3 min',
-    title: 'Properties 1 & 2: Dexterity & Embodiment Agnosticism',
-    text: 'Switch between Franka FR3, OpenArm 2.0, and Sciurus17 to show the exact same heuristic controls three radically different 7-DOF arms just by tuning k and c. Point out the 2.72% joint-effort reduction (90.01 → 87.56 N·m) when shifting from elbow-up to elbow-down.'
+    title: 'Posture-Based Load Optimization & Whole-Arm Dexterity',
+    text: 'Walk through the FR3 weight-lifting experiment (Fig. 7): keeping the end-effector load identical, steering the elbow down via WARM-T null-space control reduces total average absolute joint effort by 2.72% (90.01 → 87.56 N·m) and shifts heavy stress off Joints 2 & 4 onto Joint 3. Toggle Elbow Up / Elbow Down live, and highlight the 4 whole-arm tasks.'
   },
   {
     timing: '~3 min',
@@ -49,6 +49,11 @@ const SPEAKER_NOTES = [
     timing: '~1–2 min',
     title: 'Autonomous Policy & Replay Video',
     text: 'Play the Paper Explainer starting at 2:18 (138s) to showcase compliant trajectory replay and autonomous Diffusion Policy rollouts executing asynchronously via VMC.'
+  },
+  {
+    timing: '~2 min',
+    title: 'Hardware Ecosystem: 3 Embodiments & 2 MoCap Systems',
+    text: 'Highlight the practical plug-and-play nature of WARM-T right before the live demo: one single ROS 2 VMC heuristic controls Franka FR3, OpenArm 2.0, and lightweight Sciurus17—and works with both high-speed OptiTrack (120 Hz IR markers) and low-cost marker-less FreeMoCap (7.5 Hz RGB webcams via MediaPipe).'
   },
   {
     timing: '~15 min Live Demo + Q&A',
@@ -371,7 +376,49 @@ class PresentationApp {
       });
     });
 
-    // Slide 5: Platform Switcher
+    // Slide 6: Posture-Based Load Optimization (Fig. 7 per-joint effort bars)
+    const jointData = {
+      up: {
+        vals: [0.6, 35.1, 18.6, 28.4, 1.0, 6.2, 0.1],
+        caption: '<strong>Elbow Up (90.01 N·m):</strong> Higher total effort—Joints 2 (35.1 N·m) and 4 (28.4 N·m) carry the heaviest gravitational load.'
+      },
+      down: {
+        vals: [0.6, 27.6, 39.0, 12.1, 1.2, 6.8, 0.3],
+        caption: '<strong>Elbow Down (87.56 N·m):</strong> Null-space steering transfers peak torque off Joints 2 &amp; 4 onto Joint 3, reducing overall joint effort by <strong>2.72%</strong> without moving the gripper.'
+      }
+    };
+    const jointColors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#a855f7', '#06b6d4', '#94a3b8'];
+    const jointBarsGrid = document.getElementById('jointBarsGrid');
+    const postureCaption = document.getElementById('postureCaption');
+
+    const renderJointBars = (mode) => {
+      if (!jointBarsGrid) return;
+      const d = jointData[mode];
+      jointBarsGrid.innerHTML = d.vals.map((v, i) => {
+        const pct = Math.max(4, Math.round((v / 42) * 100));
+        return `
+          <div class="j-col">
+            <span class="j-val">${v.toFixed(1)}</span>
+            <div class="j-bar-wrap">
+              <div class="j-bar" style="height:${pct}%;background:${jointColors[i]};"></div>
+            </div>
+            <span class="j-lbl">J${i + 1}</span>
+          </div>
+        `;
+      }).join('');
+      if (postureCaption) postureCaption.innerHTML = d.caption;
+    };
+
+    document.querySelectorAll('.posture-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.posture-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderJointBars(btn.dataset.posture);
+      });
+    });
+    renderJointBars('down');
+
+    // Slide 10: Platform Switcher
     const renderPlatform = (key) => {
       const p = PLATFORMS[key];
       if (!p) return;
