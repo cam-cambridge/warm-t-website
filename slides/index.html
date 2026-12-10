@@ -99,85 +99,7 @@
       <div class="hero-hint">Move cursor to interact with virtual springs · Press → or Space to advance</div>
     </section>
 
-    <!-- ==================== SLIDE 2: HUMANS VS END-EFFECTOR ROBOTS ==================== -->
-    <section class="slide" data-chapter="motivation">
-      <div class="slide-inner">
-        <div class="slide-header">
-          <div>
-            <div class="eyebrow">1. Motivation · The Whole-Arm Gap</div>
-            <h2 class="slide-title">Humans Use Their <span class="accent-warm">Arm &amp; Elbow</span> All the Time — Robots Only Focus on the <span class="accent-cyan">End-Effector</span></h2>
-          </div>
-          <span class="slide-badge">Everyday Human Dexterity vs. Gripper-Only Robotics</span>
-        </div>
-
-        <div class="human-vs-robot-grid">
-          <!-- Left: 6 Human Everyday Whole-Arm Examples -->
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <div class="card-title" style="margin-bottom:0;">
-              <span>How Humans Actually Carry &amp; Manipulate</span>
-              <span class="tag-pill emerald">Whole Arm Active</span>
-            </div>
-            <div class="human-mosaic">
-              <div class="mosaic-tile" data-lightbox-img="self">
-                <img src="assets/img/human-elbow-door.png" alt="Opening door with elbow" />
-                <div class="mosaic-cap"><span>Elbow Door Open</span><span class="tag-pill amber">Elbow</span></div>
-              </div>
-              <div class="mosaic-tile" data-lightbox-img="self">
-                <img src="assets/img/human-ball.png" alt="Tucking ball under arm" />
-                <div class="mosaic-cap"><span>Arm-Tuck Carry</span><span class="tag-pill amber">Forearm</span></div>
-              </div>
-              <div class="mosaic-tile" data-lightbox-img="self">
-                <img src="assets/img/human-box.png" alt="Cradling bulky box" />
-                <div class="mosaic-cap"><span>Whole-Arm Cradle</span><span class="tag-pill amber">Upper Arm</span></div>
-              </div>
-              <div class="mosaic-tile contain" data-lightbox-img="self">
-                <img src="assets/img/human-bags.png" alt="Carrying multiple bags with arms" />
-                <div class="mosaic-cap"><span>Multi-Object Carry</span><span class="tag-pill amber">Both Arms</span></div>
-              </div>
-              <div class="mosaic-tile" data-lightbox-img="self">
-                <img src="assets/img/human-armband.png" alt="Accessing arm-mounted gear" />
-                <div class="mosaic-cap"><span>Arm-as-Support</span><span class="tag-pill amber">Bicep</span></div>
-              </div>
-              <div class="mosaic-tile" data-lightbox-img="self">
-                <img src="assets/img/human-pipboy.png" alt="Forearm-hand interaction" />
-                <div class="mosaic-cap"><span>Forearm Coord.</span><span class="tag-pill amber">Wrist/Arm</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Robots Today Only Focus on the End-Effector -->
-          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="card-title" style="margin-bottom:0;">
-              <span>Yet Robots Only Focus on the Gripper</span>
-              <span class="tag-pill rose">End-Effector Only</span>
-            </div>
-
-            <div class="video-card" style="flex:1;min-height:170px;">
-              <div class="video-wrap">
-                <video src="assets/video/aloha-fleet.mp4" muted loop playsinline data-autoplay-slide="1"></video>
-                <div class="video-overlay-bar">
-                  <span class="video-tag"><span class="tag-pill amber">Joint-to-Joint</span> ALOHA Fleet</span>
-                  <button class="mini-btn" data-lightbox-video="assets/video/aloha-fleet.mp4">Expand</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="step-list" style="gap:8px;">
-              <div class="step-item">
-                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 1</span>
-                <strong>Wasted Contact Surface:</strong> Treating the arm as a mere stalk for the gripper ignores the elbow, forearm, and upper arm for carrying, bracing, and nudging.
-              </div>
-              <div class="step-item">
-                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 2</span>
-                <strong>Awkward Elbow Control:</strong> Leader-follower rigs require bespoke hardware per robot—and steering the elbow needs a second hand.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 3: FRIDGE DOOR STORAGE VS DEEP SHELVES ==================== -->
+    <!-- ==================== SLIDE 2: FRIDGE DOOR STORAGE VS DEEP SHELVES ==================== -->
     <section class="slide" data-chapter="motivation">
       <div class="slide-inner">
         <div class="slide-header">
@@ -193,7 +115,7 @@
           <div class="fridge-evidence-col">
             <div class="video-card fridge-top-video">
               <div class="video-wrap">
-                <video src="assets/video/gello-fridge.mp4" muted loop playsinline data-autoplay-slide="2"></video>
+                <video src="assets/video/gello-fridge.mp4" muted loop playsinline data-autoplay-slide="1"></video>
                 <div class="video-overlay-bar">
                   <span class="video-tag"><span class="tag-pill amber">Fridge Door Only</span> GELLO Teleop — Shallow Door Rack</span>
                   <button class="mini-btn" data-lightbox-video="assets/video/gello-fridge.mp4">Expand</button>
@@ -221,7 +143,7 @@
           <div class="shelf-reality-col">
             <div class="video-card shelf-video-box">
               <div class="video-wrap">
-                <video src="assets/video/ik-cupboard.mp4" muted loop playsinline data-autoplay-slide="2"></video>
+                <video src="assets/video/ik-cupboard.mp4" muted loop playsinline data-autoplay-slide="1"></video>
                 <div class="video-overlay-bar">
                   <span class="video-tag"><span class="tag-pill rose">Deep Shelf Failure</span> End-Effector IK → Elbow Collides!</span>
                   <button class="mini-btn" data-lightbox-video="assets/video/ik-cupboard.mp4">Expand</button>
@@ -281,6 +203,84 @@
 
               <div class="tradeoff-callout" id="matrixCallout" style="padding:9px 11px;font-size:12px;">
                 <strong>WARM-T (Ours):</strong> The only framework achieving all four properties simultaneously—natural whole-arm null-space control, embodiment-agnostic retargeting, tunable spring-damper compliance, and 14 ms / 1 kHz CPU torque control with zero IK.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: HUMANS VS END-EFFECTOR ROBOTS ==================== -->
+    <section class="slide" data-chapter="motivation">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">1. Motivation · The Whole-Arm Gap</div>
+            <h2 class="slide-title">Humans Use Their <span class="accent-warm">Arm &amp; Elbow</span> All the Time — Robots Only Focus on the <span class="accent-cyan">End-Effector</span></h2>
+          </div>
+          <span class="slide-badge">Everyday Human Dexterity vs. Gripper-Only Robotics</span>
+        </div>
+
+        <div class="human-vs-robot-grid">
+          <!-- Left: 6 Human Everyday Whole-Arm Examples -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>How Humans Actually Carry &amp; Manipulate</span>
+              <span class="tag-pill emerald">Whole Arm Active</span>
+            </div>
+            <div class="human-mosaic">
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-elbow-door.png" alt="Opening door with elbow" />
+                <div class="mosaic-cap"><span>Elbow Door Open</span><span class="tag-pill amber">Elbow</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-ball.png" alt="Tucking ball under arm" />
+                <div class="mosaic-cap"><span>Arm-Tuck Carry</span><span class="tag-pill amber">Forearm</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-box.png" alt="Cradling bulky box" />
+                <div class="mosaic-cap"><span>Whole-Arm Cradle</span><span class="tag-pill amber">Upper Arm</span></div>
+              </div>
+              <div class="mosaic-tile contain" data-lightbox-img="self">
+                <img src="assets/img/human-bags.png" alt="Carrying multiple bags with arms" />
+                <div class="mosaic-cap"><span>Multi-Object Carry</span><span class="tag-pill amber">Both Arms</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-armband.png" alt="Accessing arm-mounted gear" />
+                <div class="mosaic-cap"><span>Arm-as-Support</span><span class="tag-pill amber">Bicep</span></div>
+              </div>
+              <div class="mosaic-tile" data-lightbox-img="self">
+                <img src="assets/img/human-pipboy.png" alt="Forearm-hand interaction" />
+                <div class="mosaic-cap"><span>Forearm Coord.</span><span class="tag-pill amber">Wrist/Arm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Robots Today Only Focus on the End-Effector -->
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>Yet Robots Only Focus on the Gripper</span>
+              <span class="tag-pill rose">End-Effector Only</span>
+            </div>
+
+            <div class="video-card" style="flex:1;min-height:170px;">
+              <div class="video-wrap">
+                <video src="assets/video/aloha-fleet.mp4" muted loop playsinline data-autoplay-slide="2"></video>
+                <div class="video-overlay-bar">
+                  <span class="video-tag"><span class="tag-pill amber">Joint-to-Joint</span> ALOHA Fleet</span>
+                  <button class="mini-btn" data-lightbox-video="assets/video/aloha-fleet.mp4">Expand</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-list" style="gap:8px;">
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 1</span>
+                <strong>Wasted Contact Surface:</strong> Treating the arm as a mere stalk for the gripper ignores the elbow, forearm, and upper arm for carrying, bracing, and nudging.
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">GAP 2</span>
+                <strong>Awkward Elbow Control:</strong> Leader-follower rigs require bespoke hardware per robot—and steering the elbow needs a second hand.
               </div>
             </div>
           </div>

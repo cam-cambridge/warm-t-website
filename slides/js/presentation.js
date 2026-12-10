@@ -11,14 +11,14 @@ const SPEAKER_NOTES = [
     text: 'Introduce WARM-T (Whole-ARM Teleoperation): a 12–15 minute overview of the method and key properties, followed by a ~15 minute live hardware demo. Move your mouse over the background to subtly trigger the virtual springs.'
   },
   {
-    timing: '~1.5 min',
-    title: 'Motivation: Humans Use Their Whole Arm & Elbow',
-    text: 'Highlight the contrast: humans open doors with their elbows, tuck balls under their forearms, cradle boxes, and carry multiple bags with their whole arm every day—yet robotics teleoperation focuses almost exclusively on the end-effector/gripper.'
-  },
-  {
     timing: '~2 min',
     title: 'Motivation: Why Existing Robots Love Fridge Door Storage',
     text: 'Point out the hilarious pattern across robot demos (GELLO, Humanoid 03, Figure 02): existing robots LOVE the fridge door rack because reaching deep into shelves without whole-arm null-space control causes the elbow/forearm to collide (see Franka cupboard clip). Click Table I rows to show WARM-T is the only system achieving all four properties.'
+  },
+  {
+    timing: '~1.5 min',
+    title: 'Motivation: Humans Use Their Whole Arm & Elbow',
+    text: 'Highlight the contrast: humans open doors with their elbows, tuck balls under their forearms, cradle boxes, and carry multiple bags with their whole arm every day—yet robotics teleoperation focuses almost exclusively on the end-effector/gripper.'
   },
   {
     timing: '~1–2 min',
