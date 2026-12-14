@@ -843,56 +843,73 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 11: LIVE DEMO & Q&A ==================== -->
+    <!-- ==================== SLIDE 11: LIVE DEMO, FUTURE DIRECTION & Q&A ==================== -->
     <section class="slide" data-chapter="demo">
       <div class="slide-inner">
         <div class="slide-header">
           <div>
-            <div class="eyebrow">Hands-On Demonstration · ~15 Min</div>
-            <h2 class="slide-title">Live Hardware <span class="accent-warm">Demo</span> &amp; <span class="accent-cyan">Q&amp;A</span></h2>
+            <div class="eyebrow">Hands-On Demonstration &amp; What's Next</div>
+            <h2 class="slide-title">Live <span class="accent-warm">Demo</span>, <span class="accent-emerald">Future Direction</span> &amp; <span class="accent-cyan">Q&amp;A</span></h2>
           </div>
           <img src="assets/img/cambridge-logo.png" alt="University of Cambridge" style="height:38px;" />
         </div>
 
         <div class="demo-grid">
           <div class="watch-list">
-            <div class="watch-card">
+            <div class="watch-card" style="padding:14px 16px;">
               <div class="watch-num">1</div>
               <div>
-                <h3>Whole-Arm Null-Space Control</h3>
-                <p>Watch the robot elbow directly mirror the human operator's elbow posture—even while keeping the gripper locked at a fixed target pose.</p>
+                <h3 style="font-size:16px;">Whole-Arm Null-Space Control</h3>
+                <p style="font-size:12.5px;">Watch the robot elbow directly mirror the human operator's elbow posture—even while keeping the gripper locked at a fixed target pose.</p>
               </div>
             </div>
 
-            <div class="watch-card">
+            <div class="watch-card" style="padding:14px 16px;">
               <div class="watch-num">2</div>
               <div>
-                <h3>Tunable Physical Compliance</h3>
-                <p>Push the arm during live teleoperation: feel low-stiffness yielding (50 N/m) vs. crisp high-stiffness tracking (400 N/m) on the fly.</p>
+                <h3 style="font-size:16px;">Tunable Physical Compliance</h3>
+                <p style="font-size:12.5px;">Push the arm during live teleoperation: feel low-stiffness yielding (50 N/m) vs. crisp high-stiffness tracking (400 N/m) on the fly.</p>
               </div>
             </div>
 
-            <div class="watch-card">
+            <div class="watch-card" style="padding:14px 16px;">
               <div class="watch-num">3</div>
               <div>
-                <h3>Real-Time 1 kHz CPU Torque Control</h3>
-                <p>Smooth, 14 ms low-latency whole-arm tracking on a single CPU thread without inverse kinematics—plus live compliant trajectory replay.</p>
+                <h3 style="font-size:16px;">Real-Time 1 kHz CPU Torque Control</h3>
+                <p style="font-size:12.5px;">Smooth, 14 ms low-latency whole-arm tracking on a single CPU thread without inverse kinematics—plus live compliant trajectory replay.</p>
               </div>
             </div>
           </div>
 
-          <div class="card qr-card">
-            <div class="qr-box">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=4&data=https://cam-cambridge.github.io/warm-t-website/" alt="QR Code to WARM-T Project Website" width="168" height="168" style="display:block;" />
+          <div class="card future-card">
+            <div class="card-title" style="margin-bottom:0;">
+              <span>Future Direction</span>
+              <span class="tag-pill emerald">Whole-Body VMC</span>
+            </div>
+            <div class="future-media" data-lightbox-img="self">
+              <img src="assets/img/future-humanoid.jpg" alt="Whole-body humanoid Virtual Model Control teleoperation" />
+              <span class="zoom-badge">Click to zoom</span>
             </div>
             <div>
-              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;">Open-Source Code &amp; Paper</div>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Scan to explore videos, ROS 2 code &amp; arXiv preprint</div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:3px;">From Whole-Arm → Whole-Body Humanoids</div>
+              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+                Extending distributed virtual spring-damper tethers across torso, legs, and arms for compliant whole-body humanoid teleoperation.
+              </p>
+            </div>
+          </div>
+
+          <div class="card qr-card" style="padding:16px;">
+            <div class="qr-box" style="padding:10px;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=148x148&margin=4&data=https://cam-cambridge.github.io/warm-t-website/" alt="QR Code to WARM-T Project Website" width="148" height="148" style="display:block;" />
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;">Open-Source Code &amp; Paper</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">Scan for videos, ROS 2 code &amp; arXiv</div>
             </div>
 
             <div class="link-stack">
               <a class="link-row" href="https://cam-cambridge.github.io/warm-t-website/" target="_blank" rel="noopener">
-                <span>Project Website</span><span>cam-cambridge.github.io ↗</span>
+                <span>Project Website</span><span>warm-t-website ↗</span>
               </a>
               <a class="link-row" href="https://arxiv.org/abs/2612.03667" target="_blank" rel="noopener">
                 <span>arXiv Preprint</span><span>2612.03667 ↗</span>
@@ -900,7 +917,7 @@
               <a class="link-row" href="https://github.com/cam-cambridge/warm_t_ros2" target="_blank" rel="noopener">
                 <span>GitHub (ROS 2)</span><span>warm_t_ros2 ↗</span>
               </a>
-              <button class="btn-secondary" id="copyBibBtn" style="width:100%;justify-content:center;font-size:12.5px;">Copy BibTeX Citation</button>
+              <button class="btn-secondary" id="copyBibBtn" style="width:100%;justify-content:center;font-size:12px;">Copy BibTeX Citation</button>
             </div>
           </div>
         </div>
